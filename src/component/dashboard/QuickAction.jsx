@@ -9,8 +9,6 @@ import { useNavigate } from "react-router";
 
 export const QuickAction = () => {
   const QuickActionButton = ({ title, icon, path, primary }) => {
-    console.log("eff", title);
-
     return (
       <button
         onClick={path}

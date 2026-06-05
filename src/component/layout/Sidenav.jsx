@@ -14,6 +14,9 @@ import {
   LogOut,
   ChevronDown,
 } from "lucide-react";
+import { toast } from "sonner";
+import { auth } from "@/firebase/firebaseConfig";
+import { signOut } from "firebase/auth";
 
 const menuItems = [
   { title: "Dashboard", path: "/", icon: Home },
@@ -47,6 +50,21 @@ const menuItems = [
 export const Sidenav = () => {
   const [openMenu, setOpenMenu] = useState("");
   const location = useLocation();
+
+  const handleLogout = async () => {
+    console.log("function call");
+
+    try {
+      const res = await signOut(auth);
+      console.log(res, "reeeeee");
+
+
+    } catch (error) {
+      console.log(error, "err");
+      toast.error(error.message, "Failed to logout");
+
+    }
+  }
   return (
     <aside className="w-[250px] rounded-2xl border border-[#ead6cb] bg-[#fff4ec] px-2 py-2">
       <div className="mb-5 flex flex-col items-center border-b border-[#ead6cb] pb-6">
@@ -161,7 +179,7 @@ export const Sidenav = () => {
           })}
         </ul>
         <div className="border-t border-[#ead6cb] pt-3">
-          <button className="flex w-full cursor-pointer items-center gap-4 rounded-xl px-3 py-3 text-sm font-semibold text-slate-900 transition hover:bg-[#f7e3da] hover:text-[#97002f]">
+          <button onClick={handleLogout} className="flex w-full cursor-pointer items-center gap-4 rounded-xl px-3 py-3 text-sm font-semibold text-slate-900 transition hover:bg-[#f7e3da] hover:text-[#97002f]">
             <span className="flex h-9 w-9 items-center justify-center rounded-lg text-[#97002f]">
               <LogOut size={20} />
             </span>

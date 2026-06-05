@@ -288,5 +288,5 @@ export const customerSchema = Yup.object({
 });
 
 export const LoginSchema = Yup.object({
-  email: Yup.string().email().required(),
+  email: Yup.string().email("Enter valid email").required("Email is required"),
 });
