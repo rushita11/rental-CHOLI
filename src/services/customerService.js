@@ -13,7 +13,7 @@ export const addCustomer = async (values) => {
   await addDoc(collection(db, "customers"), values);
 };
 
-export const getCusomers = async () => {
+export const getCustomers = async () => {
   const customerRef = collection(db, "customers");
   const q = query(customerRef, where("isDeleted", "==", false));
   const querySnapshot = await getDocs(q);

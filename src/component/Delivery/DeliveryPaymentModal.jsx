@@ -1,10 +1,10 @@
 import React from "react";
 import {
-    Dialog,
-    DialogContent,
-    DialogHeader,
-    DialogTitle,
-    DialogDescription,
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
 } from "@/components/ui/dialog";
 
 import { Info, CheckCircle } from "lucide-react";
@@ -12,198 +12,133 @@ import { PAYMENT_MODES } from "@/component/constant";
 import { FormButton, FormInput, FormSelect } from "@/component/common";
 
 export const DeliveryPaymentModal = ({
-    open,
-    setOpen,
-    deliveryItem,
-    pendingAmount,
-    handleDeliveryStatus,
-    paymentErrors,
-    handleChange,
-    paymentData,
-    amountToCollect
+  open,
+  setOpen,
+  deliveryItem,
+  pendingAmount,
+  handleDeliveryStatus,
+  paymentErrors,
+  handleChange,
+  paymentData,
+  amountToCollect,
 }) => {
-    return (
-        <Dialog open={open} onOpenChange={setOpen}>
-            <DialogContent className="sm:max-w-2xl">
+  return (
+    <Dialog open={open} onOpenChange={setOpen}>
+      <DialogContent
+        className="max-h-[90vh] overflow-y-auto rounded-2xl border   sm:max-w-2xl custom-scrollbar"
+      >
+        <DialogHeader>
+          <DialogTitle className="text-2xl font-bold text-[#97002f]">
+            Collect Payment & Deliver Outfit
+          </DialogTitle>
 
-                <DialogHeader>
-                    <DialogTitle className="text-xl font-bold">
-                        Collect Payment & Deliver Outfit
-                    </DialogTitle>
+          <DialogDescription className="text-slate-500">
+            Confirm payment before marking outfit as delivered
+          </DialogDescription>
+        </DialogHeader>
 
-                    <DialogDescription>
-                        Confirm payment before marking outfit as delivered
-                    </DialogDescription>
-                </DialogHeader>
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+          <FormInput
+            readOnly
+            label="Customer Name"
+            name="customerName"
+            value={deliveryItem?.customerName || ""}
+          />
 
-                <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+          <FormInput
+            readOnly
+            label="Outfit Name"
+            name="outfitName"
+            value={deliveryItem?.outfitName || ""}
+          />
 
-                    <div>
-                        <label className="mb-2 block text-sm font-semibold">
-                            Customer Name
-                        </label>
+          <FormInput
+            readOnly
+            label="Pending Rent"
+            name="pendingRent"
+            value={`₹${pendingAmount(
+              deliveryItem?.paidAmount,
+              deliveryItem?.discountValue,
+              deliveryItem?.rentPrice
+            )}`}
+          />
 
-                        <input
-                            readOnly
-                            value={deliveryItem?.customerName}
-                            className="h-11 w-full rounded-lg border bg-slate-100 px-3"
-                        />
-                    </div>
+          <FormInput
+            readOnly
+            label="Security Deposit"
+            name="securityDeposit"
+            value={`₹${deliveryItem?.deposit || 0}`}
+          />
 
-                    <div>
-                        <label className="mb-2 block text-sm font-semibold">
-                            Outfit Name
-                        </label>
+          <FormInput
+            readOnly
+            label="Amount To Collect"
+            name="amountToCollect"
+            value={`₹${amountToCollect || 0}`}
+            className="font-bold text-[#97002f]"
+          />
 
-                        <input
-                            readOnly
-                            value={deliveryItem?.outfitName}
-                            className="h-11 w-full rounded-lg border bg-slate-100 px-3 capitalize-first"
-                        />
-                    </div>
+          <FormSelect
+            label="Payment Mode"
+            name="paymentMode"
+            value={paymentData?.paymentMode}
+            onChange={handleChange}
+            options={PAYMENT_MODES}
+            error={paymentErrors.paymentMode}
+            touched={true}
+            placeholder="Select payment mode"
+          />
 
-                    <div>
-                        <label className="mb-2 block text-sm font-semibold">
-                            Pending Rent
-                        </label>
+          {paymentData.paymentMode !== "cash" && (
+            <FormInput
+              label="Transaction / Reference No."
+              name="referenceId"
+              value={paymentData.referenceId}
+              onChange={handleChange}
+              placeholder="Enter transaction / cheque / bank reference no."
+              error={paymentErrors.referenceId}
+              touched={true}
+            />
+          )}
 
-                        <input
-                            readOnly
-                            value={`₹${pendingAmount(
-                                deliveryItem?.paidAmount,
-                                deliveryItem?.discountValue,
-                                deliveryItem?.rentPrice
-                            )}`}
-                            className="h-11 w-full rounded-lg border bg-slate-100 px-3"
-                        />
-                    </div>
+          <div className="md:col-span-2 rounded-2xl border border-[#ead6cb] bg-[#fff4ec] p-4">
+            <div className="flex gap-2 text-sm font-medium text-[#97002f]">
+              <Info size={16} />
+              <p>
+                Delivery status will become delivered and rental status will
+                become active.
+              </p>
+            </div>
+          </div>
+        </div>
 
-                    <div>
-                        <label className="mb-2 block text-sm font-semibold">
-                            Security Deposit
-                        </label>
+        <div className="mt-5 flex justify-end gap-3 border-t border-[#ead6cb] pt-4">
+          <FormButton
+            onClick={() => setOpen(false)}
+            title="Cancel"
+            className="
+              border
+              border-[#ead6cb]
+              bg-white
+              text-black
+              hover:bg-[#fff4ec]
+              hover:text-[#97002f]
+            "
+          />
 
-                        <input
-                            readOnly
-                            value={`₹${deliveryItem?.deposit}`}
-                            className="h-11 w-full rounded-lg border bg-slate-100 px-3"
-                        />
-                    </div>
-
-                    <div>
-                        <label className="mb-2 block text-sm font-semibold">
-                            Amount To Collect
-                        </label>
-
-                        <input
-                            readOnly
-                            value={`₹${amountToCollect}`}
-                            className="h-11 w-full rounded-lg border border-blue-300 bg-blue-50 px-3 font-bold text-blue-700"
-                        />
-                    </div>
-
-                    <div>
-                        <label className="mb-2 block text-sm font-semibold">
-                            Payment Mode
-                        </label>
-
-                        <select
-                            value={paymentData?.paymentMode}
-                            onChange={handleChange}
-                            name="paymentMode"
-                            className="h-11 w-full rounded-lg border px-3"
-                        >
-                            <option value="">Select payment mode</option>
-                            {PAYMENT_MODES.map((item) => (
-                                <option
-                                    key={item.value}
-                                    value={item.value}
-                                >
-                                    {item.label}
-                                </option>
-                            ))}
-
-                        </select>
-                        {paymentErrors.paymentMode && (
-                            <p className="mt-1 text-xs text-red-500">{paymentErrors.paymentMode}</p>
-                        )}
-                    </div>
-
-                    {paymentData.paymentMode !== "cash" && (
-                        <FormInput
-                            label="Reference No."
-                            name="referenceNo"
-                            value={paymentData.referenceNo}
-                            onChange={handleChange}
-                            placeholder="Enter transaction / cheque / bank reference no."
-                        />
-                    )}
-
-                    <FormSelect
-                        label="Delivered By"
-                        name="deliveredby"
-                        value={values.deliveredby}
-                        onChange={(e) => {
-                            handleChange(e)
-                            if (!editId) generateOutfitCode(e.target.value)
-                        }}
-                        onBlur={handleBlur}
-                        error={errors.deliveredby}
-                        touched={touched.deliveredby}
-                        options={[
-                            { label: "Choli", value: "choli" },
-                            { label: "Lehenga", value: "lehenga" },
-                            { label: "Gown", value: "gown" },
-                            { label: "Saree", value: "saree" },
-                        ]}
-                    />
-
-                    {/* <div className="md:col-span-2">
-                        <label className="mb-2 block text-sm font-semibold">
-                           Delivered By
-                        </label>
-
-                        <input
-                            value={paymentData?.collectedAmount}
-                            onChange={handleChange}
-                            name="collectedAmount"
-                            placeholder="Enter collected amount"
-                            className="h-11 w-full rounded-lg border px-3"
-                        />
-                        {paymentErrors.collectedAmount && (
-                            <p className="mt-1 text-xs text-red-500">{paymentErrors.collectedAmount}</p>
-                        )}
-                    </div> */}
-
-                    <div className="md:col-span-2 rounded-xl border border-blue-200 bg-blue-50 p-4">
-                        <div className="flex gap-2 text-sm text-blue-900">
-                            <Info size={16} />
-                            <p>
-                                Delivery status will become delivered
-                                and rental status will become active.
-                            </p>
-                        </div>
-                    </div>
-                </div>
-
-                <div className="mt-4 flex justify-end gap-3">
-
-                    <FormButton
-                        onClick={() => setOpen(false)}
-                        title="Cancel"
-                        className="border border-slate-300 bg-white text-slate-700 hover:bg-slate-100"
-                    />
-                    <FormButton
-                        onClick={handleDeliveryStatus}
-                        type="submit"
-                        title="Confirm Return"
-                        icon={<CheckCircle size={16} />}
-                        className="bg-green-600 text-white hover:bg-green-700"
-                    />
-                </div>
-            </DialogContent>
-        </Dialog>
-    );
+          <FormButton
+            onClick={handleDeliveryStatus}
+            type="submit"
+            title="Confirm Delivery"
+            icon={<CheckCircle size={16} />}
+            className="
+              bg-[#97002f]
+              text-white
+              hover:bg-[#7a0026]
+            "
+          />
+        </div>
+      </DialogContent>
+    </Dialog>
+  );
 };
-
-

@@ -18,6 +18,7 @@ export const CustomerForm = ({
     customerHandleBlur,
     editId
 }) => {
+    
     return (
         <Dialog open={open} onOpenChange={setOpen}>
             <DialogContent className="sm:max-w-3xl  rounded-2xl">
@@ -42,7 +43,7 @@ export const CustomerForm = ({
                             touched={customerTouched.customerName}
                         />
                         <FormInput
-                            label="mobile Mobile"
+                            label="Mobile"
                             name="mobile"
                             value={customerValue.mobile}
                             onChange={customerHandleChange}
@@ -117,7 +118,7 @@ export const CustomerForm = ({
                     <FormButton
                         type="submit"
                         title={editId ? "Update" : "Create"}
-                        className="text-white hover:bg-blue-600 mt-6 h-10 w-32 rounded-lg bg-[#2d94d8]"
+                        className="text-white mt-6"
                     />
                 </form>
             </DialogContent>

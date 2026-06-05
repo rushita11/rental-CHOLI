@@ -6,6 +6,7 @@ export const OUTFITHEADER = [
   "Category",
   "Rent Price",
   "Deposit",
+  "Status",
   "Action",
 ];
 
@@ -59,7 +60,6 @@ export const EMPLOYEE_HEADER = [
   "Address",
   "Action",
 ];
-
 
 export const SALARY_HEADER = [
   "Employee",

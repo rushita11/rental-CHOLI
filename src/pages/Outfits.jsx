@@ -5,7 +5,6 @@ import { outfitSchema } from '@/validations';
 import { addOutfit, deleteOutfit, getOutfits, updateOutfit } from '@/services/outfitService';
 import { toast } from 'sonner';
 import { generateOutfitCodeHelper } from '@/helper';
-import { array } from 'firebase/firestore/pipelines';
 import { useTableControls } from '@/hook';
 
 export const Outfits = () => {
@@ -40,6 +39,7 @@ export const Outfits = () => {
       rentPrice: "",
       deposit: "",
       image: "",
+      status: "",
     },
     validationSchema: outfitSchema,
     onSubmit: async (values, { resetForm }) => {
@@ -113,6 +113,7 @@ export const Outfits = () => {
       rentPrice: item.rentPrice,
       deposit: item.deposit,
       image: item?.image,
+      status: item?.status
     });
   }
   const handleImageUpload = (e) => {
@@ -156,7 +157,8 @@ export const Outfits = () => {
   }
 
 
-  const { handleSearch,
+  const {
+    handleSearch,
     currentPage,
     setCurrentPage,
     handleNext,
@@ -170,7 +172,10 @@ export const Outfits = () => {
     startIndex,
     lastIndex
   } = useTableControls({ data: outfits, searchKey: ["outfitName", "color", "category"], limit })
-  
+
+  const handleOutfit = () => {
+    setOpen(true)
+  }
   return (
     <>
       <OutfitForm
@@ -205,6 +210,8 @@ export const Outfits = () => {
         setCurrentPage={setCurrentPage}
         startIndex={startIndex}
         lastIndex={lastIndex}
+        limit={limit}
+        handleOutfit={handleOutfit}
       />
     </>
   )

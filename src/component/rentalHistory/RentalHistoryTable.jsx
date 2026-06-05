@@ -1,19 +1,44 @@
 import React from "react";
-import { Eye, Printer, Download } from "lucide-react";
-import { RENTAL_HEADER } from "@/component/constant";
-import { ActionButton, NoDataFound } from "@/component/common";
+import { Eye, Printer, Download, ReceiptText } from "lucide-react";
+import { HISTORY_SORT_OPTIONS, RENTAL_HEADER } from "@/component/constant";
+import { ActionButton, NoDataFound, Pagination, SearchInput, SortSelect } from "@/component/common";
 
 export const RentalHistoryTable = ({
   historyData,
   handleViewDetails,
-  handlePrintInvoice,
-  handleDownloadInvoice,
+  // handlePrintInvoice,
+  handleDownloadPDf,
+  handleViewInvoice,
+  handlePrivious,
+  handleNext,
+  currentPage,
+  total,
+  pages,
+  setCurrentPage,
+  startIndex,
+  lastIndex,
+  handleSortBy,
+  sortBy,
+  search,
+  handleSearch
 }) => {
-    
+
   return (
-    <div className="rounded-xl border border-slate-200 bg-white">
-      <div className="border-b border-slate-200 px-3 py-4">
-        <h2 className="text-lg font-bold text-slate-900">Rental History</h2>
+    <div className="mt-3 overflow-hidden rounded-2xl border border-[#ead6cb] bg-white">
+      <div className="flex flex-col gap-4 border-b border-[#ead6cb] bg-white px-4 py-4 lg:flex-row lg:items-center lg:justify-between">
+        <div className="relative w-full lg:max-w-sm">
+          <SearchInput
+            name="name"
+            value={search}
+            placeholder="Search outfit by name, category,color"
+            onChange={handleSearch}
+          />
+        </div>
+        <SortSelect
+          value={sortBy}
+          onChange={handleSortBy}
+          options={HISTORY_SORT_OPTIONS}
+        />
       </div>
 
       <div className="overflow-x-auto custom-scrollbar">
@@ -21,7 +46,7 @@ export const RentalHistoryTable = ({
           <thead>
             <tr className="border-b border-slate-200 text-left">
               {RENTAL_HEADER.map((item) => (
-                <th key={item} className="px-3 py-5 font-semibold text-black">
+                <th key={item} className="px-3 py-5 text-sm font-bold uppercase tracking-wide text-[#8b0029]">
                   {item}
                 </th>
               ))}
@@ -31,7 +56,7 @@ export const RentalHistoryTable = ({
           <tbody>
             {Array.isArray(historyData) && historyData.length > 0 ? (
               historyData.map((item) => (
-                <tr key={item?.id} className="border-b border-slate-100">
+                <tr key={item?.id} className="border-b border-slate-100 text-slate-900 transition hover:bg-[#fff8f4]">
                   <td className="px-3 py-4 font-semibold">{item.customerName}</td>
                   <td className="px-3 py-4">{item?.mobile}</td>
                   <td className="px-3 py-4">{item?.outfitName}</td>
@@ -47,13 +72,13 @@ export const RentalHistoryTable = ({
                   </td>
 
                   <td className="px-3 py-4">
-                    <div>📅 {item?.givenDate}</div>
-                    <div className="text-xs text-slate-500">🕒 {item?.givenTime}</div>
+                    <div>{item?.givenDate}</div>
+                    <div className="text-xs text-slate-500">{item?.givenTime}</div>
                   </td>
 
                   <td className="px-3 py-4">
-                    <div>📅 {item?.returnDate}</div>
-                    <div className="text-xs text-slate-500">🕒 {item?.returnTime}</div>
+                    <div>{item?.returnDate}</div>
+                    <div className="text-xs text-slate-500">{item?.returnTime}</div>
                   </td>
 
                   <td className="px-3 py-4">
@@ -64,25 +89,31 @@ export const RentalHistoryTable = ({
 
                   <td className="px-3 py-4">
                     <div className="flex items-center gap-2">
-                      <ActionButton
+                      {/* <ActionButton
                         icon={<Eye size={16} />}
                         tooltip="View Details"
                         variant="view"
                         action={() => handleViewDetails(item)}
-                      />
-
+                      /> */}
                       <ActionButton
+                        icon={<ReceiptText size={16} />}
+                        tooltip="View Invoice"
+                        // variant="invoice"
+                        variant="print"
+                        action={() => handleViewInvoice(item)}
+                      />
+                      {/* <ActionButton
                         icon={<Printer size={16} />}
                         tooltip="Print Invoice"
                         variant="print"
                         action={() => handlePrintInvoice(item)}
-                      />
+                      /> */}
 
                       <ActionButton
                         icon={<Download size={16} />}
                         tooltip="Download Invoice"
                         variant="download"
-                        action={() => handleDownloadInvoice(item)}
+                        action={() => handleDownloadPDf(item)}
                       />
                     </div>
                   </td>
@@ -101,6 +132,16 @@ export const RentalHistoryTable = ({
           </tbody>
         </table>
       </div>
+      <Pagination
+        handleNext={handleNext}
+        handlePrivious={handlePrivious}
+        pages={pages}
+        setCurrentPage={setCurrentPage}
+        currentPage={currentPage}
+        total={total}
+        startIndex={startIndex}
+        lastIndex={lastIndex}
+      />
     </div>
   );
 };

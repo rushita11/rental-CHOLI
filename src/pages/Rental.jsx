@@ -3,7 +3,7 @@ import { CustomerForm } from '@/component/rental/CustomerForm';
 import { generateCustomerId } from '@/helper/rentalHelper';
 import { useCustomerHook, useTableControls } from '@/hook';
 import { addRental, getOutfits, getRental, deleteRental, updateRental } from '@/services';
-// import { addCustomer, getCusomers } from '@/services/customerService';
+// import { addCustomer, getCustomers } from '@/services/customerService';
 import { customerSchema, rentalSchema } from '@/validations';
 import { useFormik } from 'formik'
 import React, { useEffect, useState } from 'react'
@@ -15,8 +15,9 @@ export const Rental = () => {
   const [rentals, setRentals] = useState([]);
   const [mode, setMode] = useState("booked");
   const [editItem, setEditItem] = useState({});
-  const [editId, setEditId] = useState(null)
-  const limit = 10;
+  const [editId, setEditId] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const limit = 3;
   const getPaymentStatus = (advance, delivery, deposit, rentPrice) => {
     if ((advance + delivery) === 0) {
       return "pending"
@@ -36,7 +37,6 @@ export const Rental = () => {
     setFieldValue('address', findCustomer.address);
     setFieldValue('customerDocId', findCustomer.id);
   }
-
 
   const formik = useFormik({
     initialValues: {
@@ -95,6 +95,7 @@ export const Rental = () => {
             rentalStatus: "booked",
             deliveryDateTime: `${values.givenDate}T${values.givenTime}`,
             returnDateTime: `${values.returnDate}T${values.returnTime}`,
+            createdAt: new Date().toISOString(),
           }
           await addRental(payload);
         }
@@ -113,10 +114,7 @@ export const Rental = () => {
     }
   });
 
-  
-
   const { customerFormik, customerPopup, customers, setCustomerPopup } = useCustomerHook();
-
 
   const fetchOutFit = async () => {
     try {
@@ -133,6 +131,7 @@ export const Rental = () => {
 
   const fetchRental = async () => {
     try {
+      setLoading(true)
       const data = await getRental();
       setRentals(data);
     } catch (error) {
@@ -140,6 +139,9 @@ export const Rental = () => {
       toast.error(
         error?.message || "Failed to fetch rental data"
       );
+    }
+    finally {
+      setLoading(false);
     }
   }
 
@@ -151,9 +153,7 @@ export const Rental = () => {
   const handleDelete = async (item) => {
     try {
       await deleteRental(item);
-
       toast.success("Rental deleted successfully");
-
       await fetchRental();
     } catch (error) {
       console.error("Delete Rental Error:", error);
@@ -165,7 +165,6 @@ export const Rental = () => {
   };
 
   const handleEdit = (item) => {
-    console.log(item, "itemmmm");
     setOpen(true);
     setMode(item?.rentalStatus);
     setEditItem(item);
@@ -230,7 +229,6 @@ export const Rental = () => {
       return
     }
     const rentPrice = Number(values.rentPrice);
-    // Calculate discount amount
     const discountAmount =
       (rentPrice * discountPercentage) / 100;
     setValues({
@@ -241,7 +239,6 @@ export const Rental = () => {
   };
 
   const handlePaidAmount = (e) => {
-
     const paidAmount = Number(e.target.value);
     const rentPrice = Number(values.rentPrice) || 0;
     const deposit = Number(values.deposit) || 0;
@@ -335,11 +332,15 @@ export const Rental = () => {
     search,
     total,
     startIndex,
-    lastIndex
-  } = useTableControls({ data: rentals, searchKey: ["outfitName", "customerName", "mobile,", "category"], limit })
+    lastIndex,
+    handleSortBy,
+    sortBy
+  } = useTableControls({ data: rentals, searchKey: ["outfitName", "customerName", "mobile", "category"], limit });
 
-  console.log(errors, "errrrr");
-  
+  const handleRental = () => {
+    setOpen(true)
+  }
+
   return (
     <>
       <RentalForm
@@ -389,6 +390,11 @@ export const Rental = () => {
         startIndex={startIndex}
         lastIndex={lastIndex}
         handleSearch={handleSearch}
+        handleSortBy={handleSortBy}
+        sortBy={sortBy}
+        loading={loading}
+        limit={limit}
+        handleRental={handleRental}
       />
       <CustomerForm
         open={customerPopup}

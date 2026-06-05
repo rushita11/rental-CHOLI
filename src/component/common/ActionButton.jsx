@@ -2,7 +2,8 @@ import { ACTION_BUTTON_VARIANTS } from '@/component/constant';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui';
 import React from 'react'
 
-export const ActionButton = ({ icon, action, className, tooltip, variant = "edit" }) => {
+export const ActionButton = ({ icon, action, className, tooltip, variant = "edit",disabled=false}) => {
+  
 
   const variants = ACTION_BUTTON_VARIANTS
   return (
@@ -11,7 +12,8 @@ export const ActionButton = ({ icon, action, className, tooltip, variant = "edit
         <TooltipTrigger asChild>
           <button
             onClick={action}
-            className={`rounded-md border cursor-pointer p-2 transition ${variants[variant]}`}
+            disabled={disabled}
+            className={`rounded-md border p-2 transition ${disabled ? "cursor-not-allowed opacity-50" : "cursor-pointer"} ${variants[variant]}`}
           >
             {icon}
           </button>
@@ -20,7 +22,6 @@ export const ActionButton = ({ icon, action, className, tooltip, variant = "edit
         <TooltipContent
           className=" bg-[#97002f] text-white shadow-lg">
           <p>{tooltip}</p>
-          {/* <TooltipArrow className="fill-[#97002f]" /> */}
         </TooltipContent>
       </Tooltip>
     </TooltipProvider>

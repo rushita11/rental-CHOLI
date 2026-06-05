@@ -1,6 +1,6 @@
 import { CustomerDetail, CustomersTable } from '@/component';
 import { CustomerForm } from '@/component/rental';
-import { useCustomerHook } from '@/hook';
+import { useCustomerHook, useTableControls } from '@/hook';
 import { getRental } from '@/services';
 import React, { useEffect, useState } from 'react'
 
@@ -8,7 +8,7 @@ export const Customers = () => {
     const [customer, setCustomer] = useState({});
     const [rentalsData, setRentalsData] = useState([]);
     const [open, setOpen] = useState(false);
-
+    const limit = 3
     const handleCustomerDetail = (item) => {
         setCustomer(item)
         setOpen(true)
@@ -28,13 +28,13 @@ export const Customers = () => {
     }
 
 
-    const getCustomerSummary = (customer) => {        
+    const getCustomerSummary = (customer) => {
         const customerRentals = rentalsData.filter((item) => item?.customerDocId === customer?.id);
         const totalRentals = customerRentals.length;
-        
+
         const activeRentals = customerRentals.filter((item) => item.returnStatus !== "returned");
-        
-        const completedRental = customerRentals.filter((item) => item.returnStatus === "returned");        
+
+        const completedRental = customerRentals.filter((item) => item.returnStatus === "returned");
         const totalPending = customerRentals.reduce((total, rental) => {
             const payableRent =
                 Number(rental.rentPrice || 0) - Number(rental.discountValue || 0);
@@ -59,9 +59,9 @@ export const Customers = () => {
         fetchRentals();
     }, []);
 
-    
-    
-    const { customerFormik, customerPopup, customers, setCustomerPopup, handleCustomerEdit, handleCustomerDelete, editId} = useCustomerHook();
+
+
+    const { customerFormik, customerPopup, customers, setCustomerPopup, handleCustomerEdit, handleCustomerDelete, editId } = useCustomerHook();
     const {
         values: customerValues,
         handleSubmit: customerHandleSubmit,
@@ -71,18 +71,44 @@ export const Customers = () => {
         handleBlur: customerHandleBlur,
     } = customerFormik;
 
-    
+
+    const {
+        handleSearch,
+        currentPage,
+        setCurrentPage,
+        handleNext,
+        handlePrivious,
+        pages,
+        paginatedData: paginatedCustomer,
+        search,
+        total,
+        startIndex,
+        lastIndex
+    } = useTableControls({ data: customers, searchKey: ["outfitName", "color", "category"], limit });
+
+    console.log(customer, "customer");
+
     return (
         <>
             <CustomersTable
                 handleCustomerDetail={handleCustomerDetail}
-                customersData={customers}
+                customersData={paginatedCustomer}
                 getCustomerStatus={getCustomerStatus}
                 handleCustomerEdit={handleCustomerEdit}
                 setCustomerPopup={setCustomerPopup}
                 customerPopup={customerPopup}
                 handleCustomerDelete={handleCustomerDelete}
-
+                handlePrivious={handlePrivious}
+                handleNext={handleNext}
+                currentPage={currentPage}
+                total={total}
+                pages={pages}
+                setCurrentPage={setCurrentPage}
+                startIndex={startIndex}
+                lastIndex={lastIndex}
+                search={search}
+                handleSearch={handleSearch}
+                // sortBy={sortBy}
             />
             <CustomerDetail
                 open={open}

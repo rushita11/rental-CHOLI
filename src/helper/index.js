@@ -1,1 +1,3 @@
-export * from './outfitHelper'
+export * from './outfitHelper';
+export * from './rentalHelper';
+export * from './statusHelper';

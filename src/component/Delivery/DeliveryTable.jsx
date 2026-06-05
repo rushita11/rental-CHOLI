@@ -1,78 +1,53 @@
 import React from "react";
 import { Search, Truck } from "lucide-react";
-import { DELIVERY_HEADER } from "@/component/constant";
-import { NoDataFound } from "@/component/common";
+import { DELIVERY_HEADER, SORT_OPTIONS } from "@/component/constant";
+import { NoDataFound, Pagination, SearchInput, SortSelect } from "@/component/common";
 
 export const DeliveryTable = ({
   handlePaymentModal,
   deliveryData,
   pendingAmount,
+  search,
+  handleSearch,
+  handleSortBy,
+  sortBy,
+  handlePrivious,
+  handleNext,
+  currentPage,
+  total,
+  pages,
+  setCurrentPage,
+  startIndex,
+  lastIndex
 }) => {
   return (
-    <div className="mt-3 overflow-hidden rounded-2xl border border-[#ead6cb] bg-white shadow-sm">
-      {/* <div className="border-b border-[#ead6cb] bg-[#fff4ec] px-6 py-4">
-        <h2 className="text-lg font-bold text-[#97002f]">
-          Delivery Management
-        </h2>
-      </div> */}
-
+    <div className="mt-3 overflow-hidden rounded-2xl border border-[#ead6cb] bg-white">
       <div className="flex flex-col gap-4 border-b border-[#ead6cb] bg-white px-4 py-4 lg:flex-row lg:items-center lg:justify-between">
-        {/* Search */}
         <div className="relative w-full lg:max-w-sm">
-          <Search
-            size={18}
-            className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"
-          />
-
-          <input
-            type="text"
-            name="search"
-            // value={search}
-            // onChange={handleSearch}
-            placeholder="Search customer, mobile, outfit..."
-            className="h-10 w-full rounded-xl border border-[#ead6cb] bg-white pl-10 pr-3 text-sm outline-none transition focus:border-[#97002f]"
+          <SearchInput
+            name="name"
+            value={search}
+            placeholder="Search outfit by name, category,color"
+            onChange={handleSearch}
           />
         </div>
+        <SortSelect
+          value={sortBy}
+          onChange={handleSortBy}
+          options={SORT_OPTIONS}
+        />
 
-        {/* Filters */}
-        <div className="flex flex-col gap-3 sm:flex-row">
-          <select
-            name="deliveryStatus"
-            // value={deliveryStatus}
-            // onChange={handleDeliveryStatusFilter}
-            className="h-10 rounded-xl border border-[#ead6cb] bg-white px-3 text-sm text-slate-600 outline-none transition focus:border-[#97002f]"
-          >
-            <option value="">All Delivery</option>
-            <option value="pending">Pending</option>
-            <option value="delivered">Delivered</option>
-          </select>
-
-          <select
-            name="paymentStatus"
-            // value={paymentStatus}
-            // onChange={handlePaymentStatusFilter}
-            className="h-10 rounded-xl border border-[#ead6cb] bg-white px-3 text-sm text-slate-600 outline-none transition focus:border-[#97002f]"
-          >
-            <option value="">All Payments</option>
-            <option value="pending">Pending</option>
-            <option value="partial">Partial</option>
-            <option value="paid">Paid</option>
-          </select>
-
-          <select
-            name="sortBy"
-            // value={sortBy}
-            // onChange={handleSortBy}
-            className="h-10 rounded-xl border border-[#ead6cb] bg-white px-3 text-sm text-slate-600 outline-none transition focus:border-[#97002f]"
+        {/* <div className="flex flex-col gap-3 sm:flex-row">
+          <select value={sortBy} onChange={handleSortBy} className="h-10 rounded-lg border border-slate-300 px-3 text-sm text-slate-600 outline-none focus:border-blue-500"
           >
             <option value="">Sort By</option>
-            <option value="given-date-asc">Given Date: Oldest</option>
-            <option value="given-date-desc">Given Date: Newest</option>
-            <option value="return-date-asc">Return Date: Near First</option>
-            <option value="pending-high-low">Pending: High to Low</option>
-            <option value="pending-low-high">Pending: Low to High</option>
+            {SORT_OPTIONS.map((item) => (
+              <option key={item.value} value={item.value}>
+                {item.label}
+              </option>
+            ))}
           </select>
-        </div>
+        </div> */}
       </div>
       <div className="w-full overflow-x-auto custom-scrollbar">
         <table className="w-full min-w-[1300px] border-collapse text-sm">
@@ -81,7 +56,7 @@ export const DeliveryTable = ({
               {DELIVERY_HEADER.map((header) => (
                 <th
                   key={header}
-                  className="px-3 py-5 text-sm uppercase font-bold text-[#97002f]"
+                  className="px-3 py-5 text-sm font-bold text-[#97002f]"
                 >
                   {header}
                 </th>
@@ -110,11 +85,7 @@ export const DeliveryTable = ({
                   <td className="px-3 py-4 font-semibold">
                     {item?.customerName}
                   </td>
-
                   <td className="px-3 py-4">{item?.mobile}</td>
-
-
-
                   <td className="px-3 py-4">
                     <div className="text-sm font-medium text-slate-900">
                       Date: {item.givenDate}
@@ -186,6 +157,16 @@ export const DeliveryTable = ({
           </tbody>
         </table>
       </div>
+      <Pagination
+        handleNext={handleNext}
+        handlePrivious={handlePrivious}
+        pages={pages}
+        setCurrentPage={setCurrentPage}
+        currentPage={currentPage}
+        total={total}
+        startIndex={startIndex}
+        lastIndex={lastIndex}
+      />
     </div>
   );
 };

@@ -1,94 +1,115 @@
 import {
-    Dialog, DialogContent,
-    DialogHeader,
-    DialogTitle,
-} from '@/components/ui/dialog'
-import { Mail, MapPin, Phone, User, Wallet } from 'lucide-react'
-import React from 'react'
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
+import { Mail, MapPin, Phone, User, Wallet, X } from "lucide-react";
+import React from "react";
 
-export const CustomerDetail = ({ open, customer, setOpen, getCustomerSummary }) => {
-    const customerSummary = getCustomerSummary(customer);    
+export const CustomerDetail = ({
+  open,
+  customer,
+  setOpen,
+  getCustomerSummary,
+}) => {
+  const customerSummary = getCustomerSummary(customer);
 
-    
-    return (
-        <Dialog open={open} onOpenChange={setOpen}>
-            <DialogContent className="sm:max-w-2xl rounded-2xl">
-                <DialogHeader>
-                    <DialogTitle className="text-xl font-bold">
-                        Customer Details
-                    </DialogTitle>
-                </DialogHeader>
+  return (
+    <Dialog open={open} onOpenChange={setOpen}>
+      <DialogContent className="rounded-2xl border border-[#ead6cb] bg-white p-0 sm:max-w-2xl">
+        <DialogHeader className="border-b border-[#ead6cb] px-5 py-4">
+          <DialogTitle className="text-lg font-bold text-[#8b0029]">
+            Customer Details
+          </DialogTitle>
+        </DialogHeader>
 
-                <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-3">
-                    <div className="rounded-xl border border-slate-200 p-4">
-                        <User className="mb-3 text-blue-500" size={22} />
-                        <p className="text-xs text-slate-500">Customer Name</p>
-                        <h3 className="mt-1 font-bold">{customer.customerName}</h3>
-                    </div>
+        <div className="p-5">
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+            <DetailCard
+              icon={<User size={22} />}
+              label="Customer Name"
+              value={customer?.customerName}
+            />
 
-                    <div className="rounded-xl border border-slate-200 p-4">
-                        <Phone className="mb-3 text-green-600" size={22} />
-                        <p className="text-xs text-slate-500">Mobile</p>
-                        <h3 className="mt-1 font-bold">{customer.mobile}</h3>
-                    </div>
+            <DetailCard
+              icon={<Phone size={22} />}
+              label="Mobile"
+              value={customer?.mobile}
+            />
 
-                    <div className="rounded-xl border border-slate-200 p-4">
-                        <Mail className="mb-3 text-purple-600" size={22} />
-                        <p className="text-xs text-slate-500">Email</p>
-                        <h3 className="mt-1 font-bold">{customer.email || "-"}</h3>
-                    </div>
-                </div>
+            <DetailCard
+              icon={<Mail size={22} />}
+              label="Email"
+              value={customer?.email || "-"}
+            />
+          </div>
 
-                <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2">
-                    <div className="rounded-xl border border-slate-200 p-4">
-                        <MapPin className="mb-3 text-red-500" size={22} />
-                        <p className="text-xs text-slate-500">Address</p>
-                        <h3 className="mt-1 font-semibold">{customer.address}</h3>
-                    </div>
+          <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2">
+            <DetailCard
+              icon={<MapPin size={22} />}
+              label="Address"
+              value={customer?.address || "-"}
+            />
 
-                    <div className="rounded-xl border border-slate-200 p-4">
-                        <Wallet className="mb-3 text-orange-500" size={22} />
-                        <p className="text-xs text-slate-500">Pending Amount</p>
-                        <h3 className="mt-1 font-bold text-red-500">
-                            ₹{customerSummary.totalPending || 0}
-                        </h3>
-                    </div>
-                </div>
+            <DetailCard
+              icon={<Wallet size={22} />}
+              label="Pending Amount"
+              value={`₹${customerSummary?.totalPending || 0}`}
+              valueClassName="text-red-500"
+            />
+          </div>
 
-                <div className="mt-5 rounded-xl border border-slate-200">
-                    <div className="border-b border-slate-200 px-4 py-3">
-                        <h3 className="font-bold">Rental Summary</h3>
-                    </div>
+          <div className="mt-5 overflow-hidden rounded-xl border border-[#ead6cb]">
+            <div className="border-b border-[#ead6cb] bg-[#fff8f4] px-4 py-3">
+              <h3 className="font-bold text-[#8b0029]">Rental Summary</h3>
+            </div>
 
-                    <div className="grid grid-cols-3 text-center">
-                        <div className="p-4">
-                            <p className="text-xl font-bold">{customerSummary.totalRentals || 0}</p>
-                            <p className="text-xs text-slate-500">Total Rentals</p>
-                        </div>
+            <div className="grid grid-cols-3 text-center">
+              <SummaryItem
+                value={customerSummary?.totalRentals || 0}
+                label="Total Rentals"
+              />
 
-                        <div className="border-x border-slate-200 p-4">
-                            <p className="text-xl font-bold">{customerSummary.activeRentals || 0}</p>
-                            <p className="text-xs text-slate-500">Active Rentals</p>
-                        </div>
+              <SummaryItem
+                value={customerSummary?.activeRentals || 0}
+                label="Active Rentals"
+                className="border-x border-[#ead6cb]"
+              />
 
-                        <div className="p-4">
-                            <p className="text-xl font-bold">
-                                {customerSummary.completedRentals || 0}
-                            </p>
-                            <p className="text-xs text-slate-500">Completed</p>
-                        </div>
-                    </div>
-                </div>
+              <SummaryItem
+                value={customerSummary?.completedRentals || 0}
+                label="Completed"
+              />
+            </div>
+          </div>
+        </div>
+      </DialogContent>
+    </Dialog>
+  );
+};
 
-                <div className="mt-5 flex justify-end">
-                    <button
-                        // onClick={() => onOpenChange(false)}
-                        className="rounded-lg border border-slate-300 px-5 py-2 text-sm font-semibold"
-                    >
-                        Close
-                    </button>
-                </div>
-            </DialogContent>
-        </Dialog>
-    )
-}
+const DetailCard = ({ icon, label, value, valueClassName = "" }) => {
+  return (
+    <div className="rounded-xl border border-[#ead6cb] bg-[#fffdfb] p-4 transition hover:bg-[#fff8f4]">
+      <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-lg bg-[#fff0f5] text-[#8b0029]">
+        {icon}
+      </div>
+
+      <p className="text-xs font-medium text-slate-500">{label}</p>
+
+      <h3 className={`mt-1 font-bold text-slate-900 ${valueClassName}`}>
+        {value || "-"}
+      </h3>
+    </div>
+  );
+};
+
+const SummaryItem = ({ value, label, className = "" }) => {
+  return (
+    <div className={`p-4 ${className}`}>
+      <p className="text-xl font-bold text-slate-900">{value}</p>
+      <p className="mt-1 text-xs text-slate-500">{label}</p>
+    </div>
+  );
+};

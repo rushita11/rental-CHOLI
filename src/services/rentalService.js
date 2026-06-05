@@ -61,8 +61,6 @@ export const getRental = async () => {
       ...doc.data(),
     };
   });
-
-  console.log(rentals, "rentalsrentalsrentalsrentalsrentalsrentalsrentalsrentalsrentalsrentalsrentalsrentals");
   
   return rentals;
 };

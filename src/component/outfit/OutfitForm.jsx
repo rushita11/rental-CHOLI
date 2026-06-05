@@ -1,7 +1,8 @@
 import { FormInput, FormSelect } from "@/component/common";
 import { FormButton } from "@/component/common/FormButton";
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
-import { Plus, X } from "lucide-react";
+import { OUTFIT_STATUS_OPTIONS } from "@/component/constant";
+import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
+import {X } from "lucide-react";
 import React from "react";
 
 export const OutfitForm = ({
@@ -20,14 +21,6 @@ export const OutfitForm = ({
 }) => {
     return (
         <Dialog open={open} onOpenChange={setOpen}>
-            <div className="flex justify-end py-3">
-                <DialogTrigger asChild>
-                    <button className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-[#97002f] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#7a0026]">
-                        <Plus size={18} />
-                        Add Outfit
-                    </button>
-                </DialogTrigger>
-            </div>
 
             <DialogContent className="max-h-[95vh] overflow-y-auto rounded-2xl border border-[#ead6cb] bg-white [#fffaf7] sm:max-w-5xl">
                 <DialogTitle className="text-2xl font-bold text-[#97002f]">
@@ -42,11 +35,6 @@ export const OutfitForm = ({
                                     label="Outfit Code"
                                     name="outfitCode"
                                     value={values.outfitCode}
-                                    onChange={handleChange}
-                                    onBlur={handleBlur}
-                                    placeholder=""
-                                    error={errors.outfitCode}
-                                    touched={touched.outfitCode}
                                     width="w-30"
                                 />
                                 <FormInput
@@ -61,7 +49,6 @@ export const OutfitForm = ({
                                     width="w-full"
                                 />
                             </div>
-                            {/* Category */}
                             <FormSelect
                                 label="Category"
                                 name="category"
@@ -112,6 +99,16 @@ export const OutfitForm = ({
                                 error={errors.deposit}
                                 touched={touched.deposit}
                             />
+                            <FormSelect
+                                label="Status"
+                                name="status"
+                                value={values.status}
+                                onChange={(e) => { handleChange(e) }}
+                                onBlur={handleBlur}
+                                error={errors.status}
+                                touched={touched.status}
+                                options={OUTFIT_STATUS_OPTIONS}
+                            />
 
                             <div className="md:col-span-2">
                                 <label className="mb-2 block text-sm font-semibold text-black">
@@ -154,7 +151,7 @@ export const OutfitForm = ({
                         <FormButton
                             type="submit"
                             title={editId ? "Update" : "Create"}
-                            className="text-white hover:bg-blue-600 mt-6 h-10 w-32 rounded-lg bg-[#2d94d8]"
+                            className="text-white mt-6"
 
                         />
                     </form>

@@ -7,4 +7,5 @@ export * from './Return';
 export * from './Customers';
 export * from './RentalHistory';
 export * from './EmployeeSalary';
-export * from './Expenses'
+export * from './Expenses';
+export * from './Home'

@@ -13,6 +13,9 @@ export const Pagination = ({
 }) => {
   const startItem = total === 0 ? 0 : startIndex + 1;
   const endItem = Math.min(lastIndex, total);
+  if (pages.length === 0) {
+    return null;
+  }
 
   return (
     <div className="flex flex-col gap-3 border-t border-[#ead6cb]  p-4 sm:flex-row sm:items-center sm:justify-between">
@@ -32,41 +35,41 @@ export const Pagination = ({
         results
       </p>
 
-      {pages.length > 0 && (
-        <div className="flex flex-wrap items-center gap-2">
-          <button
-            onClick={handlePrivious}
-            disabled={currentPage === 1}
-            className="inline-flex h-9 cursor-pointer items-center gap-1 rounded-lg border border-[#ead6cb] bg-white px-3 text-sm font-semibold text-slate-600 transition hover:bg-[#fff4ec] hover:text-[#97002f] disabled:cursor-not-allowed disabled:opacity-50"
-          >
-            <ChevronLeft size={16} />
-            Prev
-          </button>
 
-          {pages.map((page) => (
-            <button
-              key={page}
-              onClick={() => setCurrentPage(page)}
-              className={`h-9 w-9 cursor-pointer rounded-lg text-sm font-semibold transition ${
-                currentPage === page
-                  ? "bg-[#97002f] text-white shadow-sm"
-                  : "border border-[#ead6cb] bg-white text-slate-700 hover:bg-[#fff4ec] hover:text-[#97002f]"
+      <div className="flex flex-wrap items-center gap-2">
+        <button
+          onClick={handlePrivious}
+          disabled={currentPage === 1}
+          className="inline-flex h-9 cursor-pointer items-center gap-1 rounded-lg border border-[#ead6cb] bg-white px-3 text-sm font-semibold text-slate-600 transition hover:bg-[#fff4ec] hover:text-[#97002f] disabled:cursor-not-allowed disabled:opacity-50"
+        >
+          <ChevronLeft size={16} />
+          Prev
+        </button>
+
+        {pages.map((page) => (
+          <button
+            key={page}
+            onClick={() => setCurrentPage(page)}
+            className={`h-9 w-9 cursor-pointer rounded-lg text-sm font-semibold transition ${currentPage === page
+              ? "bg-[#97002f] text-white shadow-sm"
+              : "border border-[#ead6cb] bg-white text-slate-700 hover:bg-[#fff4ec] hover:text-[#97002f]"
               }`}
-            >
-              {page}
-            </button>
-          ))}
-
-          <button
-            onClick={handleNext}
-            disabled={currentPage === pages.length}
-            className="inline-flex h-9 cursor-pointer items-center gap-1 rounded-lg border border-[#ead6cb] bg-white px-3 text-sm font-semibold text-slate-600 transition hover:bg-[#fff4ec] hover:text-[#97002f] disabled:cursor-not-allowed disabled:opacity-50"
           >
-            Next
-            <ChevronRight size={16} />
+            {page}
           </button>
-        </div>
-      )}
+        ))}
+
+        <button
+          onClick={handleNext}
+          disabled={currentPage === pages.length}
+          className="inline-flex h-9 cursor-pointer items-center gap-1 rounded-lg border border-[#ead6cb] bg-white px-3 text-sm font-semibold text-slate-600 transition hover:bg-[#fff4ec] hover:text-[#97002f] disabled:cursor-not-allowed disabled:opacity-50"
+        >
+          Next
+          <ChevronRight size={16} />
+        </button>
+      </div>
+
     </div>
-  );
+  )
+
 };

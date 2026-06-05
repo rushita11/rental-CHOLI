@@ -1,10 +1,9 @@
 import * as Yup from "yup";
-const convertDate = (date) => {
-  const [day, month, year] = date.split("-");
-  console.log("helllllow");
+// const convertDate = (date) => {
+//   const [day, month, year] = date.split("-");
 
-  return `${year}-${month}-${day}`;
-};
+//   return `${year}-${month}-${day}`;
+// };
 export const outfitSchema = Yup.object({
   outfitName: Yup.string()
     .trim()
@@ -12,7 +11,7 @@ export const outfitSchema = Yup.object({
     .max(50, "Outfit name is too long")
     .required("Outfit name is required"),
 
-  // size: Yup.string().required("Size is required"),
+  status: Yup.string().required("Status is required"),
 
   color: Yup.string()
     .trim()
@@ -57,126 +56,128 @@ const setTimeToDate = (date, time) => {
   return newDate;
 };
 
-export const rentalSchema =(mode) => Yup.object({
-  customerId: Yup.string().required("Customer name is required"),
+export const rentalSchema = (mode) =>
+  Yup.object({
+    customerId: Yup.string().required("Customer name is required"),
 
-  mobile: Yup.string()
-    .matches(/^[0-9]{10}$/, "Mobile number must be 10 digits")
-    .required("Mobile number is required"),
+    mobile: Yup.string()
+      .matches(/^[0-9]{10}$/, "Mobile number must be 10 digits")
+      .required("Mobile number is required"),
 
-  givenDate: Yup.date().required("Given date is required"),
+    givenDate: Yup.date().required("Given date is required"),
 
-  givenTime: Yup.string().required("Given time is required"),
+    givenTime: Yup.string().required("Given time is required"),
 
-  returnDate: Yup.date()
-    .required("Return date is required")
-    .min(Yup.ref("givenDate"), "Return date cannot be before given date"),
-  discountPercentage: Yup.number().typeError("Discount must be in number"),
-  discountValue: Yup.number().typeError("Discount must be in number"),
-  returnTime: Yup.string()
-    .required("Return time is required")
-    .test(
-      "return-date-time-check",
-      "Return date & time must be after given date & time",
+    returnDate: Yup.date()
+      .required("Return date is required")
+      .min(Yup.ref("givenDate"), "Return date cannot be before given date"),
+    discountPercentage: Yup.number().typeError("Discount must be in number"),
+    discountValue: Yup.number().typeError("Discount must be in number"),
+    returnTime: Yup.string()
+      .required("Return time is required")
+      .test(
+        "return-date-time-check",
+        "Return date & time must be after given date & time",
+        function (value) {
+          const { givenDate, givenTime, returnDate } = this.parent;
+
+          if (!givenDate || !givenTime || !returnDate || !value) return true;
+
+          const givenDateTime = setTimeToDate(givenDate, givenTime);
+
+          const returnDateTime = setTimeToDate(returnDate, value);
+
+          return returnDateTime > givenDateTime;
+        },
+      ),
+
+    outfitDocId: Yup.string().required("Outfit is required"),
+
+    discountPercentage: Yup.number()
+      .typeError("Discount percentage must be a number")
+      .min(0, "Discount percentage cannot be negative")
+      .max(100, "Discount percentage cannot be more than 100")
+      .nullable(),
+
+    discountValue: Yup.number()
+      .typeError("Discount value must be a number")
+      .min(0, "Discount value cannot be negative")
+      .test(
+        "discount-not-more-than-rent",
+        "Discount value cannot be more than rent price",
+        function (value) {
+          const { rentPrice } = this.parent;
+
+          if (!value || !rentPrice) return true;
+
+          return Number(value) <= Number(rentPrice);
+        },
+      )
+      .nullable(),
+
+    paidAmount: Yup.number()
+      .typeError("Paid amount must be a number")
+      .min(0, "Paid amount cannot be negative")
+      .test(
+        "paid-not-more-than-total",
+        "Paid amount cannot be more than payable rent + deposit",
+        function (value) {
+          const { rentPrice, discountValue, deposit } = this.parent;
+
+          if (!value) return true;
+
+          const payableRent =
+            Number(rentPrice || 0) - Number(discountValue || 0);
+          const totalAmount = payableRent + Number(deposit || 0);
+
+          return Number(value) <= totalAmount;
+        },
+      )
+      .required("Paid amount is required"),
+
+    deliveryAmount: Yup.number()
+      .typeError("Delivery amount must be a number")
+      .min(0, "Delivery amount cannot be negative")
+      .test(
+        "delivery-amount-match",
+        "Delivery amount must match remaining amount",
+        function (value) {
+          console.log(mode, "mode in the schemaaaaaaaaaaaaaa");
+
+          if (mode !== "active") return true;
+
+          const { rentPrice, deposit, discountValue, paidAmount } = this.parent;
+
+          const totalAmount =
+            Number(rentPrice || 0) +
+            Number(deposit || 0) -
+            Number(discountValue || 0);
+
+          const remainingAmount = totalAmount - Number(paidAmount || 0);
+
+          return Number(value || 0) === remainingAmount;
+        },
+      )
+      .when([], {
+        is: () => mode === "active",
+        then: (schema) => schema.required("Delivery amount is required"),
+        otherwise: (schema) => schema.notRequired(),
+      }),
+
+    notes: Yup.string().max(300, "Notes cannot be more than 300 characters"),
+    advancePaymentMode: Yup.string().required("Payment mode is required"),
+    deliveryPaymentMode: Yup.string().test(
+      "payment-mode-required",
+      "Payment mode is required",
       function (value) {
-        const { givenDate, givenTime, returnDate } = this.parent;
+        if (mode !== "active") {
+          return true;
+        }
 
-        if (!givenDate || !givenTime || !returnDate || !value) return true;
-
-        const givenDateTime = setTimeToDate(givenDate, givenTime);
-
-        const returnDateTime = setTimeToDate(returnDate, value);
-
-        return returnDateTime > givenDateTime;
+        return !!value;
       },
     ),
-
-  outfitDocId: Yup.string().required("Outfit is required"),
-
-  discountPercentage: Yup.number()
-    .typeError("Discount percentage must be a number")
-    .min(0, "Discount percentage cannot be negative")
-    .max(100, "Discount percentage cannot be more than 100")
-    .nullable(),
-
-  discountValue: Yup.number()
-    .typeError("Discount value must be a number")
-    .min(0, "Discount value cannot be negative")
-    .test(
-      "discount-not-more-than-rent",
-      "Discount value cannot be more than rent price",
-      function (value) {
-        const { rentPrice } = this.parent;
-
-        if (!value || !rentPrice) return true;
-
-        return Number(value) <= Number(rentPrice);
-      },
-    )
-    .nullable(),
-
-  paidAmount: Yup.number()
-    .typeError("Paid amount must be a number")
-    .min(0, "Paid amount cannot be negative")
-    .test(
-      "paid-not-more-than-total",
-      "Paid amount cannot be more than payable rent + deposit",
-      function (value) {
-        const { rentPrice, discountValue, deposit } = this.parent;
-
-        if (!value) return true;
-
-        const payableRent = Number(rentPrice || 0) - Number(discountValue || 0);
-        const totalAmount = payableRent + Number(deposit || 0);
-
-        return Number(value) <= totalAmount;
-      },
-    )
-    .required("Paid amount is required"),
-
-  deliveryAmount: Yup.number()
-    .typeError("Delivery amount must be a number")
-    .min(0, "Delivery amount cannot be negative")
-    .test(
-      "delivery-amount-match",
-      "Delivery amount must match remaining amount",
-      function (value) {
-        console.log(mode, "mode in the schemaaaaaaaaaaaaaa");
-        
-        if (mode !== "active") return true;
-
-        const { rentPrice, deposit, discountValue, paidAmount } = this.parent;
-
-        const totalAmount =
-          Number(rentPrice || 0) +
-          Number(deposit || 0) -
-          Number(discountValue || 0);
-
-        const remainingAmount = totalAmount - Number(paidAmount || 0);
-
-        return Number(value || 0) === remainingAmount;
-      },
-    )
-    .when([], {
-      is: () => mode === "active",
-      then: (schema) => schema.required("Delivery amount is required"),
-      otherwise: (schema) => schema.notRequired(),
-    }),
-
-  notes: Yup.string().max(300, "Notes cannot be more than 300 characters"),
-  advancePaymentMode: Yup.string().required("Payment mode is required"),
- deliveryPaymentMode: Yup.string().test(
-  "payment-mode-required",
-  "Payment mode is required",
-  function (value) {
-    if (mode !== "active") {
-      return true;
-    }
-
-    return !!value;
-  }
-)
-});
+  });
 
 export const employeeSchema = Yup.object({
   employeeName: Yup.string()
@@ -184,7 +185,7 @@ export const employeeSchema = Yup.object({
     .min(2, "Employee name must be at least 2 characters")
     .max(50, "Employee name is too long")
     .required("Employee name is required"),
-
+  email: Yup.string().email().required(),
   mobile: Yup.string()
     .matches(/^[0-9]{10}$/, "Mobile number must be 10 digits")
     .required("Mobile number is required"),
@@ -284,4 +285,8 @@ export const customerSchema = Yup.object({
   city: Yup.string().trim().notRequired(),
 
   notes: Yup.string().trim().notRequired(),
+});
+
+export const LoginSchema = Yup.object({
+  email: Yup.string().email().required(),
 });

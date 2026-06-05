@@ -8,9 +8,7 @@ import {
   DialogDescription,
   DialogHeader,
   DialogTitle,
-  DialogTrigger,
 } from "@/components/ui/dialog";
-import { Plus } from "lucide-react";
 import React from "react";
 
 export const RentalForm = ({
@@ -44,16 +42,7 @@ export const RentalForm = ({
 }) => {
   return (
     <Dialog open={open} onOpenChange={setOpen}>
-      <div className="flex justify-end py-3">
-        <DialogTrigger asChild>
-          <button className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-[#97002f] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#7a0026]">
-            <Plus size={18} />
-            Add Rental
-          </button>
-        </DialogTrigger>
-      </div>
-
-      <DialogContent className="max-h-[90vh] overflow-y-auto rounded-2xl border border-[#ead6cb] bg-[#fffaf7] sm:max-w-7xl">
+      <DialogContent className="max-h-[90vh] overflow-y-auto rounded-2xl border border-[#ead6cb] sm:max-w-7xl">
         <DialogHeader>
           <DialogTitle className="text-2xl font-bold text-[#97002f]">
             {editId ? "Update Rental" : "Create Rental"}
@@ -136,6 +125,7 @@ export const RentalForm = ({
                     name="givenDate"
                     value={values.givenDate}
                     onChange={handleChange}
+                    onClick={(e) => e.currentTarget.showPicker?.()}
                     type="date"
                     className="h-11 w-full rounded-xl border border-[#ead6cb] bg-white px-4 text-sm outline-none transition focus:border-[#97002f]"
                   />
@@ -144,6 +134,7 @@ export const RentalForm = ({
                     name="givenTime"
                     value={values.givenTime}
                     onChange={handleChange}
+                    onClick={(e) => e.currentTarget.showPicker?.()}
                     type="time"
                     className="h-11 w-full rounded-xl border border-[#ead6cb] bg-white px-4 text-sm outline-none transition focus:border-[#97002f]"
                   />
@@ -167,6 +158,8 @@ export const RentalForm = ({
                     name="returnDate"
                     value={values.returnDate}
                     onChange={handleChange}
+                    onClick={(e) => e.currentTarget.showPicker?.()}
+
                     type="date"
                     className="h-11 w-full rounded-xl border border-[#ead6cb] bg-white px-4 text-sm outline-none transition focus:border-[#97002f]"
                   />
@@ -175,6 +168,8 @@ export const RentalForm = ({
                     name="returnTime"
                     value={values.returnTime}
                     onChange={handleChange}
+                    onClick={(e) => e.currentTarget.showPicker?.()}
+
                     type="time"
                     className="h-11 w-full rounded-xl border border-[#ead6cb] bg-white px-4 text-sm outline-none transition focus:border-[#97002f]"
                   />

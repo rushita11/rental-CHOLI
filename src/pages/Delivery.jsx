@@ -1,17 +1,20 @@
 import { DeliveryPaymentModal, DeliveryTable } from '@/component'
+import { useTableControls } from '@/hook';
 import { getDeliveryRental, updateDelivery } from '@/services';
 import React, { useEffect, useState } from 'react'
 import { toast } from 'sonner';
 
 export const Delivery = () => {
+    const users = JSON.parse(localStorage.getItem("_users")) || {};
     const [openPaymentModal, setOpenPaymentModal] = useState(false);
     const [deliveryData, setDeliveryData] = useState([]);
     const [deliveryItem, setDeliveryItem] = useState(null);
     const [paymentData, setPaymentData] = useState({
         paymentMode: "",
-        collectedAmount: "",
+        referenceId: "",
     });
-    const [paymentErrors, setPaymentErrors] = useState({})
+    const [paymentErrors, setPaymentErrors] = useState({});
+    const limit = 3;
 
     const handlePaymentModal = (item) => {
         setOpenPaymentModal(true);
@@ -55,9 +58,9 @@ export const Delivery = () => {
         }));
         setPaymentErrors((prev) => {
             const errors = { ...prev };
-            if (name === "collectedAmount") {
-                if (Number(value) !== Number(amountToCollect)) {
-                    errors.collectedAmount = `Collected amount must be ₹${amountToCollect}`
+            if (name === "paymentMode" && value !== "cash") {
+                errors.referenceId = `Refrence Id is required`
+                if (value === "") {
                 } else {
                     errors[name] = ""
                 }
@@ -68,17 +71,21 @@ export const Delivery = () => {
         });
     }
 
+
+
+
     const handleDeliveryStatus = async () => {
+        console.log(paymentData, "paymentData");
+
         const errors = {}
 
         if (!paymentData?.paymentMode) {
             errors.paymentMode = "Payment mode is required";
         }
-        if (!paymentData?.collectedAmount) {
-            errors.collectedAmount = "Collected amount is required";
-        } else if (Number(paymentData?.collectedAmount) !== Number(amountToCollect)) {
-            errors.collectedAmount = `Collected amount must be ₹${amountToCollect}`;
+        if (paymentData.paymentMode !== "cash" && paymentData?.referenceId === "") {
+            errors.referenceId = `Refrence Id is required`;
         }
+
         if (Object.keys(errors).length > 0) {
             setPaymentErrors(errors);
             return;
@@ -86,20 +93,20 @@ export const Delivery = () => {
         try {
             const payload = {
                 ...deliveryItem,
-                paidAmount: (Number(deliveryItem?.paidAmount) || 0) + (Number(paymentData?.collectedAmount) || 0),
-                deliveryAmount: Number(paymentData?.collectedAmount),
+                paidAmount: (Number(deliveryItem?.paidAmount) || 0) + (Number(amountToCollect) || 0),
+                deliveryAmount: Number(amountToCollect),
                 paymentStatus: "paid",
                 deliveryStatus: "delivered",
-                delivertedAt: new Date().toISOString(),
-                invoiceNo: `INV-${new Date().getFullYear() - Date.now().slice(0, 4)}`,
+                referenceId: paymentData?.referenceId,
+                invoiceNo: `INV-${new Date().getFullYear() - Date.now()}`,
                 rentalStatus: "active",
                 deliveredAt: new Date().toISOString(),
-                deliveredByName: "",
+                deliveredByName: users.name,
                 paymentHistory: [...(deliveryItem?.paymentHistory || []), {
                     paymentMode: paymentData.paymentMode,
                     type: "delivery",
                     createdAt: new Date().toISOString(),
-                    amount: Number(paymentData.collectedAmount)
+                    amount: Number(amountToCollect)
                 }]
             }
             await updateDelivery(deliveryItem?.id, payload);
@@ -108,7 +115,7 @@ export const Delivery = () => {
             setPaymentErrors({});
             setPaymentData({
                 paymentMode: "",
-                collectedAmount: "",
+                referenceId: "",
             });
             fetchDeliveryData();
         } catch (error) {
@@ -122,16 +129,44 @@ export const Delivery = () => {
     }
 
 
-    console.log(new Date().getFullYear(), "get full");
+    const {
+        handleSearch,
+        currentPage,
+        setCurrentPage,
+        handleNext,
+        handlePrivious,
+        pages,
+        paginatedData: paginatedDelivery,
+        search,
+        total,
+        startIndex,
+        lastIndex,
+        handleSortBy,
+        sortBy
+    } = useTableControls({ data: deliveryData, searchKey: ["outfitName", "customerName", "mobile", "category"], limit });
+
+    console.log(search, "searrr");
 
     return (
         <>
             <DeliveryTable
                 handlePaymentModal={handlePaymentModal}
                 openPaymentModal={openPaymentModal}
-                deliveryData={deliveryData}
+                deliveryData={paginatedDelivery}
                 deliveryItem={deliveryItem}
                 pendingAmount={pendingAmount}
+                handleSearch={handleSearch}
+                search={search}
+                handleSortBy={handleSortBy}
+                sortBy={sortBy}
+                handlePrivious={handlePrivious}
+                handleNext={handleNext}
+                currentPage={currentPage}
+                total={total}
+                pages={pages}
+                setCurrentPage={setCurrentPage}
+                startIndex={startIndex}
+                lastIndex={lastIndex}
             />
             <DeliveryPaymentModal
                 pendingAmount={pendingAmount}

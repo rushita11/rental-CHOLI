@@ -13,27 +13,7 @@ export const FormButton = ({
       type={type}
       onClick={onClick}
       disabled={disabled}
-      className={`
-        inline-flex
-        h-11
-        cursor-pointer
-        items-center
-        justify-center
-        gap-2
-        rounded-xl
-        bg-[#97002f]
-        px-5
-        text-sm
-        font-semibold
-        text-white
-        transition-all
-        duration-200
-        hover:bg-[#7a0026]
-        hover:shadow-md
-        disabled:cursor-not-allowed
-        disabled:opacity-50
-        ${className}
-      `}
+      className={`inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg bg-[#97002f] px-5 py-2 text-sm font-semibold transition-all duration-200 hover:bg-[#7a0026] disabled:cursor-not-allowed disabled:opacity-50 ${className}`}
     >
       {icon}
       {title}

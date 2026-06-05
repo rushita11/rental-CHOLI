@@ -2,7 +2,7 @@ import { generateCustomerId } from "@/helper/rentalHelper";
 import {
   addCustomer,
   deleteCustomers,
-  getCusomers,
+  getCustomers,
   updateCustomer,
 } from "@/services";
 import { customerSchema } from "@/validations";
@@ -19,7 +19,7 @@ export const useCustomerHook = () => {
 
   const fetchCustomers = async () => {
     try {
-      const data = await getCusomers();
+      const data = await getCustomers();
       setCustomers(data || []);
     } catch (error) {
       console.error("Fetch Customer Error:", error);
@@ -33,7 +33,7 @@ export const useCustomerHook = () => {
     initialValues: {
       customerName: "",
       mobile: "",
-      alternameMobile: "",
+      alternateMobile: "",
       email: "",
       address: "",
       city: "",

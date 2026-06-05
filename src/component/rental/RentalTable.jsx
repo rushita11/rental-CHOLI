@@ -1,100 +1,76 @@
 import React from "react";
-import { Pencil, Search, Trash2 } from "lucide-react";
-import { RENTAL_HEADER } from "@/component/constant";
-import { ActionButton, NoDataFound, Pagination } from "@/component/common";
+import { Pencil, Plus, Search, Trash2 } from "lucide-react";
+import { RENTAL_HEADER, SORT_OPTIONS } from "@/component/constant";
+import { ActionButton, FormButton, NoDataFound, Pagination, SearchInput, SortSelect, TableSkeleton } from "@/component/common";
 
-export const RentalTable = ({ rentals, getOutfitName, handleDelete, handleEdit,
-
-
+export const RentalTable = ({
+  rentals,
+  getOutfitName,
+  handleDelete,
+  handleEdit,
   handleSearch,
   currentPage,
   setCurrentPage,
   handleNext,
   handlePrivious,
   pages,
-  // paginatedData: paginatedRentals,
-  handleCategoryFilter,
-  selectedCategory,
   search,
   total,
   startIndex,
-  lastIndex
+  lastIndex,
+  handleSortBy,
+  sortBy,
+  loading,
+  limit,
+  handleRental
 }) => {
-
-
   return (
-    <div className="rounded-xl flex flex-col min-h-[calc(100vh-132px)] border border-slate-200 bg-white p-4">
-      <div className="flex-1">
-        <div className="flex flex-col gap-4 border-b border-slate-200 px-4 py-4 lg:flex-row lg:items-center lg:justify-between">
-          <div className="relative w-full lg:max-w-sm">
-            <Search
-              size={18}
-              className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"
-            />
-
-            <input
-              type="text"
-              name="search"
-              value={search}
-              onChange={handleSearch}
-              placeholder="Search customer, mobile, outfit..."
-              className="h-10 w-full rounded-lg border border-slate-300 pl-10 pr-3 text-sm outline-none focus:border-blue-500"
-            />
-          </div>
-
-          <div className="flex flex-col gap-3 sm:flex-row">
-            <select
-              // value={paymentStatus}
-              // onChange={handlePaymentStatusFilter}
-              className="h-10 rounded-lg border border-slate-300 px-3 text-sm text-slate-600 outline-none focus:border-blue-500"
-            >
-              <option value="">All Payments</option>
-              <option value="paid">Paid</option>
-              <option value="partial">Partial</option>
-              <option value="pending">Pending</option>
-            </select>
-
-            <select
-              // value={rentalStatus}
-              // onChange={handleRentalStatusFilter}
-              className="h-10 rounded-lg border border-slate-300 px-3 text-sm text-slate-600 outline-none focus:border-blue-500"
-            >
-              <option value="">All Status</option>
-              <option value="booked">Booked</option>
-              <option value="active">Active</option>
-            </select>
-
-            <select
-              // value={sortValue}
-              // onChange={handleSort}
-              className="h-10 rounded-lg border border-slate-300 px-3 text-sm text-slate-600 outline-none focus:border-blue-500"
-            >
-              <option value="">Sort By</option>
-              <option value="newest">Newest First</option>
-              <option value="oldest">Oldest First</option>
-              <option value="rent-low-high">Rent Low to High</option>
-              <option value="rent-high-low">Rent High to Low</option>
-              <option value="return-near">Return Date Near First</option>
-            </select>
-          </div>
+    <>
+      <div className="my-3 flex flex-col gap-4 border rounded-2xl border-[#ead6cb] bg-white px-4 py-4 lg:flex-row lg:items-center lg:justify-between">
+        <div className="relative w-full lg:max-w-sm">
+          <SearchInput
+            name="name"
+            value={search}
+            placeholder="Search by outfit name, customer name, mobile, category"
+            onChange={handleSearch}
+          />
         </div>
-        <div className="rounded-xl border border-slate-200 bg-white">
-          <div className="overflow-x-auto">
-            <table className="w-full min-w-[1200px] border-collapse text-sm">
-              <thead>
-                <tr className="border-b border-slate-200 text-left">
-                  {RENTAL_HEADER.map((item, index) => (
-                    <th key={index} className="px-3 py-5 font-semibold text-black">
-                      {item}
-                    </th>
-                  ))}
-                </tr>
-              </thead>
+        <div className="flex gap-2">
+          <SortSelect
+            value={sortBy}
+            onChange={handleSortBy}
+            options={SORT_OPTIONS}
+          />
+          <FormButton
+            type="button"
+            onClick={handleRental}
+            title="Add Rental"
+            className="text-white"
+            icon={<Plus size={18} />}
 
-              <tbody>
-                {Array.isArray(rentals) && rentals.length > 0 ? (
+          />
+        </div>
+      </div>
+      <div className="overflow-hidden rounded-2xl border border-[#ead6cb] bg-white">
+        <div className="overflow-x-auto">
+          <table className="w-full min-w-[1200px] border-collapse text-sm">
+            <thead>
+              <tr className="border-b border-[#ead6cb] text-left">
+                {RENTAL_HEADER.map((item, index) => (
+                  <th key={index} className="px-3 py-5 text-sm  font-bold text-[#97002f]">
+                    {item}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+
+            <tbody>
+              {loading ? (
+                <TableSkeleton headerLength={RENTAL_HEADER} limit={limit} />
+              ) : (
+                Array.isArray(rentals) && rentals.length > 0 ? (
                   rentals.map((item) => (
-                    <tr key={item.id} className="border-b border-slate-100 text-slate-900">
+                    <tr key={item.id} className="border-b border-slate-100 text-slate-900 transition hover:bg-[#fffaf7]">
                       <td className="px-3 py-4 font-semibold">{item.customerName}</td>
                       <td className="px-3 py-4">{item.mobile}</td>
                       <td className="px-3 py-4">{getOutfitName(item.outfitDocId)}</td>
@@ -155,23 +131,22 @@ export const RentalTable = ({ rentals, getOutfitName, handleDelete, handleEdit,
                       />
                     </td>
                   </tr>
-                )}
-              </tbody>
-            </table>
-          </div>
+                )
+              )}
+            </tbody>
+          </table>
         </div>
+        <Pagination
+          handleNext={handleNext}
+          handlePrivious={handlePrivious}
+          pages={pages}
+          setCurrentPage={setCurrentPage}
+          currentPage={currentPage}
+          total={total}
+          startIndex={startIndex}
+          lastIndex={lastIndex}
+        />
       </div>
-
-      <Pagination
-        handleNext={handleNext}
-        handlePrivious={handlePrivious}
-        pages={pages}
-        setCurrentPage={setCurrentPage}
-        currentPage={currentPage}
-        total={total}
-        startIndex={startIndex}
-        lastIndex={lastIndex}
-      />
-    </div>
+    </>
   );
 };

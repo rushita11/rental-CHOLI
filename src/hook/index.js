@@ -1,2 +1,2 @@
 export * from './useCustomerHook';
-export * from './useTableControls'
+export * from './useTableControls';
