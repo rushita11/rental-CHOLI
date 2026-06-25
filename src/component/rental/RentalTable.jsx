@@ -2,6 +2,8 @@ import React from "react";
 import { Pencil, Plus, Search, Trash2 } from "lucide-react";
 import { RENTAL_HEADER, SORT_OPTIONS } from "@/component/constant";
 import { ActionButton, FormButton, NoDataFound, Pagination, SearchInput, SortSelect, TableSkeleton } from "@/component/common";
+import { canAccessAction } from "@/helper";
+import { getLoggedInUserRole } from "@/helper/authHelper";
 
 export const RentalTable = ({
   rentals,
@@ -24,6 +26,7 @@ export const RentalTable = ({
   limit,
   handleRental
 }) => {
+  const role = getLoggedInUserRole();
   return (
     <>
       <div className="my-3 flex flex-col gap-4 border rounded-2xl border-[#ead6cb] bg-white px-4 py-4 lg:flex-row lg:items-center lg:justify-between">
@@ -109,12 +112,15 @@ export const RentalTable = ({
                             action={() => handleEdit(item)}
                             variant="edit"
                           />
-                          <ActionButton
-                            variant="delete"
-                            tooltip="Delete Rental"
-                            icon={<Trash2 size={16} />}
-                            action={() => handleDelete(item)}
-                          />
+                          {canAccessAction(role, "rental", "delete") && (
+                            <ActionButton
+                              variant="delete"
+                              tooltip="Delete Rental"
+                              icon={<Trash2 size={16} />}
+                              action={() => handleDelete(item)}
+                            />
+                          )}
+
                         </div>
                       </td>
                     </tr>

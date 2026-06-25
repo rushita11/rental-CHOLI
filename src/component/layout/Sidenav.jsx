@@ -66,7 +66,7 @@ export const Sidenav = () => {
     }
   }
   return (
-    <aside className="w-[250px] rounded-2xl border border-[#ead6cb] bg-[#fff4ec] px-2 py-2">
+    <aside className="w-[250px] sticky min-h-[calc(100vh-20px)] top-3 rounded-2xl border border-[#ead6cb] bg-[#fff4ec] py-2">
       <div className="mb-5 flex flex-col items-center border-b border-[#ead6cb] pb-6">
         <img
           src="/logo.png"
@@ -75,8 +75,8 @@ export const Sidenav = () => {
         />
       </div>
 
-      <nav className="flex min-h-[calc(100vh-180px)] flex-col justify-between">
-        <ul className="space-y-2">
+      <nav className="flex min-h-[calc(100vh-165px)] flex-col justify-between ">
+        <ul className="space-y-2 max-h-[calc(100vh-220px)] overflow-auto custom-scrollbar  px-2 mr-1">
           {menuItems.map((item) => {
             const Icon = item.icon;
             const hasChildren = item.children?.length > 0;

@@ -17,6 +17,45 @@ export const getFirebaseErrorMessage = (errorCode) => {
 
 
 
+export const getFirestoreErrorMessage = (errorCode) => {
+  switch (errorCode) {
+    case "permission-denied":
+      return "You don't have permission to perform this action.";
+
+    case "not-found":
+      return "Requested document was not found.";
+
+    case "already-exists":
+      return "Document already exists.";
+
+    case "resource-exhausted":
+      return "Storage limit exceeded.";
+
+    case "failed-precondition":
+      return "Operation failed due to missing index or invalid state.";
+
+    case "unavailable":
+      return "Firestore service is temporarily unavailable.";
+
+    case "deadline-exceeded":
+      return "Request timed out. Please try again.";
+
+    case "cancelled":
+      return "Operation was cancelled.";
+
+    case "invalid-argument":
+      return "Invalid data provided.";
+
+    case "unauthenticated":
+      return "Please login again.";
+
+    default:
+      return "Something went wrong while accessing data.";
+  }
+};
+
+
+
 
 // export const getFirebaseErrorMessage = (errorCode) => {
 //   switch (errorCode) {

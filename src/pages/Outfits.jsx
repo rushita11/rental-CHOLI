@@ -6,6 +6,7 @@ import { addOutfit, deleteOutfit, getOutfits, updateOutfit } from '@/services/ou
 import { toast } from 'sonner';
 import { generateOutfitCodeHelper } from '@/helper';
 import { useTableControls } from '@/hook';
+import { getLoggedInUserRole } from '@/helper/authHelper';
 
 export const Outfits = () => {
   const [open, setOpen] = useState(false);
@@ -176,6 +177,9 @@ export const Outfits = () => {
   const handleOutfit = () => {
     setOpen(true)
   }
+
+  console.log(getLoggedInUserRole(), "rrrrrrrrrrrrrrrrrrrrrrrr");
+
   return (
     <>
       <OutfitForm

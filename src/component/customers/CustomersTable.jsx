@@ -54,7 +54,7 @@ export const CustomersTable = ({
                     Create Customer
                 </button> */}
             </div>
-            <div className="flex min-h-[calc(100vh-132px)] flex-col rounded-xl border border-[#ead6cb] bg-white">
+            <div className="flex min-h-[calc(100vh-150px)] flex-col rounded-xl border border-[#ead6cb] bg-white">
                 <div className="flex-1">
                     <div className="flex flex-col gap-3 p-4 md:flex-row md:items-center md:justify-between">
                         <SearchInput
