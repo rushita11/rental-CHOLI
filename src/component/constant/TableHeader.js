@@ -17,10 +17,10 @@ export const RENTAL_HEADER = [
   "Rent Price",
   "Deposit",
   "Paid Amount",
-  "Payment Status",
+  // "Payment Status",
   "Given Date",
   "Return Date",
-  "Return Status",
+  "Status",
   "Action",
 ];
 
@@ -36,7 +36,7 @@ export const DELIVERY_HEADER = [
   "Discount",
   "Pending",
   "Delivery Status",
-  "Action",
+  // "Action",
 ];
 
 export const CUSTOMER_HEADER = [

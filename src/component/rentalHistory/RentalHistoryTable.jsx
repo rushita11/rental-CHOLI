@@ -42,11 +42,11 @@ export const RentalHistoryTable = ({
       </div>
 
       <div className="overflow-x-auto custom-scrollbar">
-        <table className="w-full min-w-[1300px] border-collapse text-sm">
+        <table className="w-full  border-collapse text-sm">
           <thead>
             <tr className="border-b border-slate-200 text-left">
               {RENTAL_HEADER.map((item) => (
-                <th key={item} className="px-3 py-5 text-sm font-bold uppercase tracking-wide text-[#8b0029]">
+                <th key={item} className="px-3 py-5 text-sm font-bold tracking-wide text-[#8b0029]">
                   {item}
                 </th>
               ))}
@@ -67,9 +67,9 @@ export const RentalHistoryTable = ({
                     ₹{item?.paidAmount}
                   </td>
 
-                  <td className="px-3 py-4 font-semibold capitalize text-green-600">
+                  {/* <td className="px-3 py-4 font-semibold capitalize text-green-600">
                     {item?.paymentStatus}
-                  </td>
+                  </td> */}
 
                   <td className="px-3 py-4">
                     <div>{item?.givenDate}</div>

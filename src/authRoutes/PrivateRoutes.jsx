@@ -10,7 +10,6 @@ export const PrivateRoutes = () => {
     const [checking, setChecking] = useState(true)
     const checkAuthChange = () => {
         const unSubscribe = onAuthStateChanged(auth, async (user) => {
-            // console.log(user.uid, "sisss");
             setChecking(false);
             setFirebaseUser(user)
         });
@@ -19,8 +18,7 @@ export const PrivateRoutes = () => {
     useEffect(() => {
         checkAuthChange();
     }, []);
-    // const loginUser = getLoggedInUser();
-    if (checking) return null
+        if (checking) return null
     if (!firebaseUser) return <Navigate to='/register' />
     return (
         <Outlet />

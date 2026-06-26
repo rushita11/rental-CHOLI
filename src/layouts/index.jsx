@@ -39,10 +39,7 @@ const PAGE_INFO = {
 };
 export const Layout = () => {
   const loggedInUser = getLoggedInUser();
-  console.log(loggedInUser, "fffffffff");
   const location = useLocation();
-  console.log(location, "c");
-
   const currentPage = PAGE_INFO[location.pathname] || {
     title: "Shrijal Boutique",
     subtitle: "Boutique Management System",
@@ -74,7 +71,7 @@ export const Layout = () => {
             <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#97002f] text-white">
               <User size={18} />
             </span>
-            {loggedInUser.employeeName}
+            {loggedInUser?.employeeName}
           </button>
         </header>
         <Outlet />

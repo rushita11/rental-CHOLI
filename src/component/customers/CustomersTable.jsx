@@ -4,9 +4,8 @@ import {
     NoDataFound,
     Pagination,
     SearchInput,
-    SortSelect,
 } from "@/component/common";
-import { CUSTOMER_HEADER, CUSTOMER_STATUS_OPTIONS } from "@/component/constant";
+import { CUSTOMER_HEADER } from "@/component/constant";
 import { Eye, Pencil, Plus, Trash2 } from "lucide-react";
 import React from "react";
 
@@ -19,14 +18,10 @@ export const CustomersTable = ({
     handleCustomerEdit,
     setCustomerPopup,
     handleCustomerDelete,
-
-    // filter props
     search,
     handleSearch,
     sortBy,
     handleSort,
-
-    // pagination props
     handlePrivious,
     handleNext,
     currentPage,
@@ -44,15 +39,12 @@ export const CustomersTable = ({
                     title="Create Customer"
                     icon={<Plus size={17} />}
                     className="text-white"
-
+                     onClick={() => {
+                        setCustomerPopup,
+                        console.log("hello");
+                        
+                     }}
                 />
-                {/* <button
-                    onClick={() => setCustomerPopup(true)}
-                    className="flex h-10 my-3 items-center justify-center gap-2 rounded-lg bg-[#8b0029] px-4 text-sm font-semibold text-white transition hover:bg-[#97002f]"
-                >
-
-                    Create Customer
-                </button> */}
             </div>
             <div className="flex min-h-[calc(100vh-150px)] flex-col rounded-xl border border-[#ead6cb] bg-white">
                 <div className="flex-1">
@@ -63,14 +55,6 @@ export const CustomersTable = ({
                             placeholder="Search customer by name, mobile, city"
                             onChange={handleSearch}
                         />
-
-                        {/* <div className="flex flex-col gap-3 sm:flex-row">
-                            <SortSelect
-                                value={sortBy}
-                                onChange={handleSort}
-                                options={CUSTOMER_STATUS_OPTIONS}
-                            />
-                        </div> */}
                     </div>
 
                     <div className="border-t border-[#ead6cb]">
@@ -81,7 +65,7 @@ export const CustomersTable = ({
                                         {CUSTOMER_HEADER.map((item) => (
                                             <th
                                                 key={item}
-                                                className="px-3 py-5 text-sm font-bold uppercase tracking-wide text-[#8b0029]"
+                                                className="px-3 py-5 text-sm font-bold tracking-wide text-[#8b0029]"
                                             >
                                                 {item}
                                             </th>
@@ -93,7 +77,6 @@ export const CustomersTable = ({
                                     {Array.isArray(customersData) && customersData.length > 0 ? (
                                         customersData.map((item) => {
                                             const status = getCustomerStatus(item);
-
                                             return (
                                                 <tr
                                                     key={item.id}

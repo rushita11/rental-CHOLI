@@ -49,7 +49,6 @@ export const Delivery = () => {
             Number(deliveryItem?.paidAmount || 0)) +
         Number(deliveryItem?.deposit || 0);
 
-
     const handleChange = (e) => {
         const { name, value } = e.target;
         setPaymentData((prev) => ({
@@ -71,12 +70,7 @@ export const Delivery = () => {
         });
     }
 
-
-
-
     const handleDeliveryStatus = async () => {
-        console.log(paymentData, "paymentData");
-
         const errors = {}
 
         if (!paymentData?.paymentMode) {
@@ -124,11 +118,8 @@ export const Delivery = () => {
             toast.error(
                 error?.message || "Failed to update delivery status"
             );
-
         }
     }
-
-
     const {
         handleSearch,
         currentPage,
@@ -144,8 +135,6 @@ export const Delivery = () => {
         handleSortBy,
         sortBy
     } = useTableControls({ data: deliveryData, searchKey: ["outfitName", "customerName", "mobile", "category"], limit });
-
-    console.log(search, "searrr");
 
     return (
         <>

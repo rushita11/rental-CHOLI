@@ -88,17 +88,17 @@ export const DeliveryTable = ({
                   <td className="px-3 py-4">{item?.mobile}</td>
                   <td className="px-3 py-4">
                     <div className="text-sm font-medium text-slate-900">
-                      Date: {item.givenDate}
+                      {item.givenDate}
                     </div>
                     <div className="text-xs text-slate-500">
-                      Time: {item.givenTime}
+                      {item.givenTime}
                     </div>
                   </td>
 
                   <td className="px-3 py-4">
-                    <div className="font-medium">Date: {item.returnDate}</div>
+                    <div className="font-medium">{item.returnDate}</div>
                     <div className="text-xs text-slate-500">
-                      Time: {item.returnTime}
+                      {item.returnTime}
                     </div>
                   </td>
 
@@ -114,9 +114,9 @@ export const DeliveryTable = ({
                     ₹{item?.paidAmount}
                   </td>
 
-                  <td className="px-3 py-4 font-semibold text-red-600">
+                  {/* <td className="px-3 py-4 font-semibold text-red-600">
                     ₹{item?.discountValue}
-                  </td>
+                  </td> */}
 
                   <td className="px-3 py-4 font-semibold text-orange-600">
                     ₹

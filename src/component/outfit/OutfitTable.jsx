@@ -69,11 +69,7 @@ export const OutfitTable = ({
                             ) : (
                                 Array.isArray(outfits) && outfits.length > 0 ? (
                                     outfits.map((item) => {
-                                        console.log(item, "item");
-
                                         const status = getOutfitStatusColor(item.status);
-                                        console.log(status, "status");
-
                                         return (
                                             <tr key={item.id}
                                                 className="border-b border-slate-100 text-slate-900 transition hover:bg-[#fff8f4]" >

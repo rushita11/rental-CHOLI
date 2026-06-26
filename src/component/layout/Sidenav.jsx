@@ -41,11 +41,11 @@ const menuItems = [
     icon: User,
     children: [
       { title: "Employee List", path: "/employee", icon: User },
-      { title: "Employee Salary", path: "/employee-salary", icon: Wallet },
+      // { title: "Employee Salary", path: "/employee-salary", icon: Wallet },
     ],
   },
 
-  { title: "Expenses", path: "/expenses", icon: FileText },
+  // { title: "Expenses", path: "/expenses", icon: FileText },
 ];
 export const Sidenav = () => {
   const [openMenu, setOpenMenu] = useState("");
@@ -76,7 +76,7 @@ export const Sidenav = () => {
       </div>
 
       <nav className="flex min-h-[calc(100vh-165px)] flex-col justify-between ">
-        <ul className="space-y-2 max-h-[calc(100vh-220px)] overflow-auto custom-scrollbar  px-2 mr-1">
+        <ul className="space-y-2 max-h-[calc(100vh-240px)] overflow-auto custom-scrollbar  px-2 mr-1">
           {menuItems.map((item) => {
             const Icon = item.icon;
             const hasChildren = item.children?.length > 0;

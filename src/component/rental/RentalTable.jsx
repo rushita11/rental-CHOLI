@@ -87,17 +87,17 @@ export const RentalTable = ({
                       </td>
                       <td className="px-6 py-4">
                         <div className="text-sm font-medium text-slate-900">
-                          Date: {item.givenDate}
+                          {item.givenDate}
                         </div>
 
                         <div className="text-xs text-slate-500">
-                          Time: {item.givenTime}
+                          {item.givenTime}
                         </div>
                       </td>
 
                       <td className="px-6 py-4">
-                        <div className="font-medium">Date: {item.returnDate}</div>
-                        <div className="text-xs text-slate-500">Time: {item.returnTime}</div>
+                        <div className="font-medium">{item.returnDate}</div>
+                        <div className="text-xs text-slate-500">{item.returnTime}</div>
                       </td>
                       <td className="px-3 py-4">
                         <p className="rounded-full w-fit bg-orange-100 px-3 py-1 text-xs font-semibold text-orange-700 capitalize-first">

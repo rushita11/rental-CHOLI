@@ -86,8 +86,6 @@ export const Customers = () => {
         lastIndex
     } = useTableControls({ data: customers, searchKey: ["outfitName", "color", "category"], limit });
 
-    console.log(customer, "customer");
-
     return (
         <>
             <CustomersTable

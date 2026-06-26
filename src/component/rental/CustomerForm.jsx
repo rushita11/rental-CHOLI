@@ -17,8 +17,7 @@ export const CustomerForm = ({
     customerTouched,
     customerHandleBlur,
     editId
-}) => {
-    
+}) => {    
     return (
         <Dialog open={open} onOpenChange={setOpen}>
             <DialogContent className="sm:max-w-3xl  rounded-2xl">

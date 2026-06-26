@@ -178,7 +178,6 @@ export const Outfits = () => {
     setOpen(true)
   }
 
-  console.log(getLoggedInUserRole(), "rrrrrrrrrrrrrrrrrrrrrrrr");
 
   return (
     <>
